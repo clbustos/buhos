@@ -8,16 +8,9 @@
 :javascript
   $(document).ready(function () {
 
-    $( "#form-date-creation" ).datepicker(
-      $.datepicker.regional[ "#{session['language']}" ]
-    );
-
-    $( "#form-date-creation" ).datepicker( "option", "dateFormat", "yy-mm-dd" );
-
-    var creationDate = $("#form-date-creation").val();
-    if (creationDate) {
-      $("#form-date-creation").datepicker("setDate", creationDate);
-    }
+    $("#form-date-creation").datepicker($.extend({}, $.datepicker.regional["#{session['language']}"], {
+      dateFormat: "yy-mm-dd"
+    }));
 
     var groupSelect = $("#group_id_select");
     var administratorSelect = $("#group_administrator_select");

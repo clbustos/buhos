@@ -17,10 +17,24 @@ describe 'Create a new systematic review using the web interface' do
     it "should response be ok" do
       expect(last_response).to be_ok
     end
+    it 'prefills the creation date with today' do
+      field = Nokogiri::HTML(last_response.body).at_css('#form-date-creation')
+      expect(field['value']).to eq(Date.today.iso8601)
+    end
     it "should show correct title" do
       expect(last_response.body).to include(I18n::t(:Systematic_review_new))
     end
 
+  end
+
+  it 'defaults blank dates to today and respects a chosen date' do
+    login_admin
+    ['', '2020-05-12'].each do |date|
+      name = "Review with date #{date}"
+      post '/review/update', review_id: '', name: name, group_mode: 'existing', group_id: 1, date_creation: date
+      expect(last_response).to be_redirect
+      expect(SystematicReview[name: name].date_creation).to eq(date.empty? ? Date.today : Date.iso8601(date))
+    end
   end
 
   context 'when analyst user without permission access to /review/new' do

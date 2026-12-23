@@ -140,6 +140,8 @@ post '/review/update' do
     values[field]=params[field.to_s] if params.key?(field.to_s)
   end
 
+  otros_params[:date_creation] = Date.today if creating && otros_params[:date_creation].to_s.strip.empty?
+
   SystematicReview::EXPECTED_REVIEWER_FIELDS.each do |field|
     next unless otros_params.key?(field)
     value=otros_params[field].to_s
